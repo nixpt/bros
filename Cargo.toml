@@ -1,0 +1,21 @@
+[package]
+name = "bros"
+description = "bros — filesystem/process abstraction crate. Extracted from bro-cli 2026-08-11, now shared by bro-cli and cece-rs as the common FS/process substrate (replaces cece-rs's former in-tree kaos crate)."
+version = "0.3.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "fs", "io-util", "io-std", "process"] }
+futures = "0.3"
+async-trait = "0.1"
+dirs = "6"
+glob = "0.3"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "fs", "io-util", "io-std", "process"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tempfile = "3"

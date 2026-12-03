@@ -1,0 +1,34 @@
+bros
+Copyright 2026 nixpt and the bros contributors
+
+bros is derived from the `kaos` crate (Kimi Agent Operating System) of
+Kimi Agent (Rust), https://github.com/MoonshotAI/kimi-agent-rs, licensed
+under the Apache License, Version 2.0. The crate was renamed from `kaos`
+to `bros` (KaosPath -> BrosPath, LocalKaos -> LocalBros, and so on) and
+has since been modified by nixpt. Added: the error types, safe, atomic and
+batch file operations, per-instance working directories, and integration
+tests. Changed: the existing upstream modules (current, local, path). See
+the git history for details.
+
+The upstream NOTICE file is reproduced below, as section 4(d) of the
+Apache License requires.
+
+----------------------------------------------------------------------
+
+Kimi Agent (Rust)
+Copyright 2025 Moonshot AI
+
+This product includes software developed at
+Moonshot AI (https://www.moonshot.ai/).
+
+This project is a Rust rewrite of Kimi Code CLI
+(https://github.com/MoonshotAI/kimi-cli).
+
+This project contains or reuses code that is licensed under the
+Apache 2.0 license from the following projects:
+
+- OpenAI Codex (https://github.com/openai/codex)
+  See: kimi-agent/src/skills/skill-creator/SKILL.md
+
+OpenAI Codex
+Copyright 2025 OpenAI

@@ -1,0 +1,36 @@
+
+# ── agent/MCP artifacts — never commit ──────────────────────────────────────
+# Agent worktrees get a per-agent .mcp.json that carries credentials.
+# It must never be committed.
+#
+# The glob is *mcp*.json, NOT *.mcp.json: the narrow form does not match
+# `mcp_servers.json`. Do not narrow it.
+/.mcp.json
+/.dispatch/
+/.claude/
+.claude/settings.local.json
+.jagent/*.db
+.jagent/*.db-shm
+.jagent/*.db-wal
+.jagent/*.db-journal
+.jagent/*.lock
+.jagent/*.sock
+.jagent/cache/
+.jagent/mcp/
+.jagent/*mcp*.json
+.khukuri/
+${SECURE_ENV_DB_PATH}*
+
+# Generic secret-shaped files — defense in depth.
+*.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+id_ecdsa*
+credentials*.json
+.netrc
+secrets.json

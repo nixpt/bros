@@ -1,0 +1,35 @@
+name: release
+
+# Bumps the workspace version on every push to main (i.e. after a merge), then
+# tags vX.Y.Z. Bump logic lives in scripts/bump-version.sh (installed by
+# squadron/bin/bump-version --install) so it runs standalone in CI with no
+# squadron/bin on PATH.
+#
+# Loop-safe: pushes made with the default GITHUB_TOKEN do NOT trigger new
+# workflow runs (a deliberate GitHub behavior), so the bump commit won't
+# recurse. The commit message also carries [skip ci].
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    if: github.actor != 'bros-release'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history + tags are needed for `git describe`
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: dtolnay/rust-toolchain@stable
+        if: hashFiles('Cargo.toml') != ''
+      - name: bump + tag + push
+        env:
+          BUMPVER_MAIN_BRANCH: main
+          BUMPVER_GIT_USER: bros-release
+          BUMPVER_GIT_EMAIL: release@bros.local
+        run: ./scripts/bump-version.sh
