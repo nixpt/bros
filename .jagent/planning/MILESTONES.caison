@@ -1,0 +1,44 @@
+@caison { version: "1.0" }
+# bros milestones, from CHANGELOG.md, Cargo.toml and the git history of this repository.
+
+schema: "milestones/1"
+
+project: {
+  name: "bros"
+  kind: "repo"
+  lifecycle: "shipped" ~0.7 @verified { at: "2026-12-22", by: "maintainers" }
+  summary: "filesystem/process abstraction crate at 0.3.0; public since 2026-12-02; an Apache-2.0-only license change is listed as unreleased"
+  stewards: ["maintainers"]
+  stale_after_days: 60
+  evidence: {
+    default_branch: "main"
+  }
+}
+
+milestones: [
+  {
+    id: "v0.3"
+    title: "0.3.0: per-instance working directory, safe and atomic file operations"
+    status: "done" @verified { at: "2026-12-22", by: "maintainers" }
+    done_at: "2026-12-02"
+    version: "v0.3.0"
+    done_when: [
+      { claim: "crate version is at least 0.3.0", check: { kind: "version", at_least: "0.3.0" } },
+      { claim: "changelog has the 0.3.0 entry", check: { kind: "file", path: "CHANGELOG.md", contains: "[0.3.0]" } },
+    ]
+    notes: "CHANGELOG.md says v0.3.0 was tagged before this public history began; no v* tag exists in this repository"
+  },
+  {
+    id: "PUBLIC"
+    title: "first public release of the repository"
+    status: "done" @verified { at: "2026-12-22", by: "maintainers" }
+    done_at: "2026-12-02"
+    done_when: [ { claim: "public release commit", check: { kind: "commit", grep: "first public release" } } ]
+  },
+  {
+    id: "NEXT-RELEASE"
+    title: "release the unreleased changes"
+    status: "planned" @verified { at: "2026-12-22", by: "maintainers" }
+    done_when: [ "the Unreleased entry in CHANGELOG.md is released under a version" ]
+  },
+]
